@@ -1,0 +1,34 @@
+# Global ignores for AI_Data monorepo
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv*/
+venv/
+env/
+ENV/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Datasets & archives (avoid pushing large files)
+parking-app-yolo-ocr/data/
+parking-app-yolo-ocr/**/*.zip
+
+# YOLO runs and weights
+parking-app-yolo-ocr/**/runs/
+parking-app-yolo-ocr/**/weights/
+parking-app-yolo-ocr/**/*.pt
+parking-app-yolo-ocr/**/*.pth
+parking-app-yolo-ocr/**/*.onnx
+parking-app-yolo-ocr/**/*.weights

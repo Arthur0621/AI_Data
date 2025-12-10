@@ -29,6 +29,18 @@ Real-time human action recognition using Vision Transformer (ViT) and YOLOv5 for
 - 15 action classes recognition
 - ~84% validation accuracy
 
+### 3. [Parking App with YOLO & OCR](./parking-app-yolo-ocr)
+
+A smart parking management application that uses YOLO for license plate detection and OCR for plate recognition.
+
+**Technologies:** Python, PyTorch (YOLO), OpenCV, OCR
+
+**Features:**
+- License plate detection using YOLO
+- Optical Character Recognition (OCR) for plate text
+- Parking workflow logic and database integration
+- Modular structure for training YOLO and running the parking app
+
 ---
 
 ## 🚀 Getting Started

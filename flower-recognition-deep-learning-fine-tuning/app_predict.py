@@ -6,7 +6,7 @@ from PyQt6.QtWidgets import QApplication, QWidget, QLabel, QPushButton, QFileDia
 from PyQt6.QtGui import QPixmap, QImage
 from PyQt6.QtCore import Qt
 
-MODEL_PATH = "results/results_finetunning/flower_finetuned_model.h5"
+MODEL_PATH = "results_finetunning/flower_finetuned_model.h5"
 model = tf.keras.models.load_model(MODEL_PATH)
 class_labels = ["Daisy", "Đanelion", "Rose", "Sunlower", "Tulip"]
 

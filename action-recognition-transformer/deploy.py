@@ -12,6 +12,10 @@ from collections import deque
 
 app = Flask(__name__)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+VIT_CHECKPOINT_PATH = os.path.join(BASE_DIR, "models", "model_ver2.pth")
+YOLOV5_WEIGHTS_PATH = os.path.join(BASE_DIR, "configs", "yolov5s.pt")
+
 # Định nghĩa transform cho frame webcam
 transform = transforms.Compose([
     transforms.ToPILImage(),
@@ -32,7 +36,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = timm.create_model('vit_base_patch16_224', pretrained=False, num_classes=15)
 
 # Load model
-checkpoint = torch.load('../file_final/model_ver2.pth', map_location=device)
+checkpoint = torch.load(VIT_CHECKPOINT_PATH, map_location=device)
 state_dict = checkpoint.get('model_state_dict', checkpoint)
 clean_state_dict = {}
 for k, v in state_dict.items():
@@ -49,11 +53,11 @@ model.eval()
 
 # Load YOLOv5 để phát hiện đối tượng
 import yolov5
-yolo_model = yolov5.load('yolov5s.pt')
+yolo_model = yolov5.load(YOLOV5_WEIGHTS_PATH)
 yolo_model.conf = 0.5
 
 # Biến toàn cục
-camera = cv2.VideoCapture(0)
+camera = cv2.VideoCapture(1)
 latest_frame = None
 latest_prediction = "None"
 latest_confidence = 0.0
