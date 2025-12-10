@@ -32,3 +32,5 @@ parking-app-yolo-ocr/**/*.pt
 parking-app-yolo-ocr/**/*.pth
 parking-app-yolo-ocr/**/*.onnx
 parking-app-yolo-ocr/**/*.weights
+parking-app-yolo-ocr/Dataset/
+parking-app-yolo-ocr/Dataset/**
